@@ -76,27 +76,33 @@ async def handle_text(message: Message):
                     tracker = ProgressTracker()
                     download_task = asyncio.create_task(download_track(item_url, tracker))
                     
+                    import time
                     last_text = ""
+                    last_edit_time = 0
                     while not download_task.done():
-                        if tracker.status == 'downloading':
-                            filled = int((tracker.percent / 100) * 10)
-                            bar = '█' * filled + '░' * (10 - filled)
-                            msg_text = f"⏳ Downloading: {prefix_text}{item_title}\n\n[{bar}] {tracker.percent}%\nSpeed: {tracker.speed} | ETA: {tracker.eta}"
-                            if msg_text != last_text:
-                                try:
-                                    await status_msg.edit_text(msg_text)
-                                    last_text = msg_text
-                                except Exception:
-                                    pass
-                        elif tracker.status == 'processing':
-                            msg_text = f"⚙️ Processing cover and metadata: {prefix_text}{item_title}..."
-                            if msg_text != last_text:
-                                try:
-                                    await status_msg.edit_text(msg_text)
-                                    last_text = msg_text
-                                except Exception:
-                                    pass
-                        await asyncio.sleep(2.5)
+                        current_time = time.time()
+                        if current_time - last_edit_time >= 2.5:
+                            if tracker.status == 'downloading':
+                                filled = int((tracker.percent / 100) * 10)
+                                bar = '█' * filled + '░' * (10 - filled)
+                                msg_text = f"⏳ Downloading: {prefix_text}{item_title}\n\n[{bar}] {tracker.percent}%\nSpeed: {tracker.speed} | ETA: {tracker.eta}"
+                                if msg_text != last_text:
+                                    try:
+                                        await status_msg.edit_text(msg_text)
+                                        last_text = msg_text
+                                        last_edit_time = current_time
+                                    except Exception:
+                                        pass
+                            elif tracker.status == 'processing':
+                                msg_text = f"⚙️ Processing cover and metadata: {prefix_text}{item_title}..."
+                                if msg_text != last_text:
+                                    try:
+                                        await status_msg.edit_text(msg_text)
+                                        last_text = msg_text
+                                        last_edit_time = current_time
+                                    except Exception:
+                                        pass
+                        await asyncio.sleep(0.5)
                         
                     download_info = await download_task
                     

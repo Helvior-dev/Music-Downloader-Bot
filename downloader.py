@@ -16,27 +16,28 @@ class ProgressTracker:
         self.title = "Unknown"
 
     def hook(self, d):
-        if d['status'] == 'downloading':
-            self.status = 'downloading'
-            
-            # Try to get percentage
-            percent_str = d.get('_percent_str', '')
-            clean_percent = re.sub(r'\x1b\[[0-9;]*m', '', percent_str).replace('%', '').strip()
-            try:
-                self.percent = float(clean_percent)
-            except ValueError:
-                self.percent = 0.0
+        try:
+            if d['status'] == 'downloading':
+                self.status = 'downloading'
                 
-            # Try to get speed
-            speed_str = d.get('_speed_str', '')
-            self.speed = re.sub(r'\x1b\[[0-9;]*m', '', speed_str).strip()
-            
-            # Try to get ETA
-            eta_str = d.get('_eta_str', '')
-            self.eta = re.sub(r'\x1b\[[0-9;]*m', '', eta_str).strip()
-            
-        elif d['status'] == 'finished':
-            self.status = 'processing'
+                total = d.get('total_bytes') or d.get('total_bytes_estimate', 0)
+                downloaded = d.get('downloaded_bytes', 0)
+                
+                if total > 0:
+                    self.percent = round((downloaded / total) * 100, 1)
+                    
+                speed_str = d.get('_speed_str', '0B/s')
+                if speed_str:
+                    self.speed = re.sub(r'\x1b\[[0-9;]*m', '', str(speed_str)).strip()
+                    
+                eta_str = d.get('_eta_str', '00:00')
+                if eta_str:
+                    self.eta = re.sub(r'\x1b\[[0-9;]*m', '', str(eta_str)).strip()
+                    
+            elif d['status'] == 'finished':
+                self.status = 'processing'
+        except Exception as e:
+            print(f"Hook error: {e}")
 
 def crop_to_square(image_path: str) -> str:
     """Crops an image to a perfect 1:1 square from the center."""
