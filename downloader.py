@@ -6,6 +6,7 @@ from mutagen.id3 import ID3, APIC, TIT2, TPE1, error
 from PIL import Image
 import uuid
 import re
+from yt_dlp.networking.impersonate import ImpersonateTarget
 
 class ProgressTracker:
     def __init__(self):
@@ -109,7 +110,7 @@ async def get_playlist_items(url: str) -> list[dict]:
         'extract_flat': 'in_playlist',
         'quiet': True,
         'no_warnings': True,
-        'impersonate': 'chrome',
+        'impersonate': ImpersonateTarget(client='chrome'),
     }
     
     def extract():
@@ -165,7 +166,7 @@ async def download_track(url: str, tracker: ProgressTracker = None) -> dict:
         }],
         'quiet': True,
         'no_warnings': True,
-        'impersonate': 'chrome',
+        'impersonate': ImpersonateTarget(client='chrome'),
     }
     
     if tracker:
