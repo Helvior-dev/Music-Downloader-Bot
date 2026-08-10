@@ -109,6 +109,7 @@ async def get_playlist_items(url: str) -> list[dict]:
         'extract_flat': 'in_playlist',
         'quiet': True,
         'no_warnings': True,
+        'impersonate': 'chrome',
     }
     
     def extract():
@@ -164,6 +165,7 @@ async def download_track(url: str, tracker: ProgressTracker = None) -> dict:
         }],
         'quiet': True,
         'no_warnings': True,
+        'impersonate': 'chrome',
     }
     
     if tracker:
