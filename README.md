@@ -52,12 +52,12 @@ You'll need Python 3.10+ and `ffmpeg` installed on your machine.
 
 ## ☁️ Deploying to Render (Free Tier)
 
-This bot is perfect for Render's free "Background Worker" service. Since `yt-dlp` needs `ffmpeg` to extract audio, I've included a `Dockerfile` that handles all the heavy lifting automatically.
+This bot is fully compatible with Render's free **Web Service** tier! I've included a lightweight dummy web server inside the bot so it passes Render's port health checks, and a `Dockerfile` that installs `ffmpeg` automatically.
 
-1. Go to [Render](https://render.com) and create a new **Background Worker**.
-2. Connect your fork of this GitHub repository.
-3. Render will automatically see the `Dockerfile` and build the environment with Python and FFmpeg.
+1. Go to [Render](https://render.com) and create a new **Web Service**.
+2. Connect your GitHub repository.
+3. Render will automatically detect the `Dockerfile` and set up the environment.
 4. In the Render dashboard, add your Environment Variables:
    - `BOT_TOKEN`: Your Telegram Bot Token
    - `ALLOWED_USERS`: comma-separated usernames (e.g., `admin,user2`)
-5. Hit **Deploy** and you're good to go!
+5. Hit **Deploy** and you're good to go! The bot will run 24/7 (or until free tier hours run out for the month).

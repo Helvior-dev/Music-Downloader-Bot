@@ -5,6 +5,20 @@ from dotenv import load_dotenv
 from aiogram import Bot, Dispatcher
 from handlers import router
 from middlewares import AuthMiddleware
+from aiohttp import web
+
+async def health_check(request):
+    return web.Response(text="Bot is running!")
+
+async def start_dummy_server():
+    port = int(os.environ.get("PORT", 8080))
+    app = web.Application()
+    app.router.add_get('/', health_check)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, '0.0.0.0', port)
+    await site.start()
+    logging.info(f"Dummy web server started on port {port}")
 
 async def main():
     # Setup logging
@@ -15,6 +29,9 @@ async def main():
     
     # Load environment variables
     load_dotenv()
+    
+    # Start dummy web server for Render Web Service health check
+    await start_dummy_server()
     
     bot_token = os.getenv("BOT_TOKEN")
     if not bot_token:
