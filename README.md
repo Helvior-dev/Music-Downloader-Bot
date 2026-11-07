@@ -1,4 +1,4 @@
-# Telegram Music Downloader Bot — Cancelled
+# Telegram Music Downloader Bot - Cancelled
 
 > **Status: Cancelled and unmaintained.** This repository is kept as an archive; it is not an actively developed or supported bot.
 
