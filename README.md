@@ -1,15 +1,34 @@
-# 🎵 Telegram Music Downloader Bot (CANCELLED)
+# Telegram Music Downloader Bot — Cancelled
 
-> [!WARNING]  
-> **PROJECT CANCELLED:** Due to Google/YouTube's aggressive anti-bot policies, this project is no longer viable for free cloud hosting (such as Render, AWS, GCP, etc.) without complex workarounds.
+> **Status: Cancelled and unmaintained.** This repository is kept as an archive; it is not an actively developed or supported bot.
 
-## 🛑 Why was this cancelled?
+## Why development stopped
 
-YouTube has started aggressively blocking IP addresses belonging to data centers and cloud providers. When the bot attempts to fetch a video or extract music from these IPs using `yt-dlp`, YouTube responds with a mandatory *"Sign in to confirm you're not a bot"* challenge. 
+The bot downloads and processes audio, then uploads the resulting MP3 to Telegram with the Bot API. Telegram's 50 MB upload limit for bots prevents this workflow for tracks whose processed files exceed that limit. This restriction made the project's intended use unreliable, so development was discontinued.
 
-While there are technical workarounds (such as supplying `cookies.txt` from a real Google account, using residential proxies, or PoTokens), they require either spending money or constantly maintaining/updating authentication tokens and burner accounts. 
+## What the archived code contains
 
-Since the original goal of this project was to provide a completely free, zero-maintenance, "deploy-and-forget" Telegram bot hosted on Render's free tier, Google's strict anti-bot policies have made this impossible to achieve reliably without compromising on simplicity.
+- `aiogram` bot that accepts track or playlist links supported by `yt-dlp`.
+- Audio conversion to MP3 using FFmpeg.
+- Track progress updates, cover processing, and ID3 metadata embedding.
+- An optional username allowlist configured through `ALLOWED_USERS`.
 
----
-*The source code remains in this repository for educational purposes. It features a fully working `asyncio`-based track queuing system, live dynamic Telegram progress bars, `ffmpeg` audio conversion, and ID3v2.3 metadata tagging (with perfect 1:1 square cover art). However, it will not work out-of-the-box on cloud providers without manually providing YouTube authentication cookies.*
+## Local setup
+
+The following instructions are for reviewing or experimenting with the archived source. They do not imply that the project is maintained or that every source website currently works with `yt-dlp`.
+
+1. Install Python 3.10 or newer and FFmpeg.
+2. Install the Python packages:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Copy `.env.example` to `.env` and set `BOT_TOKEN` and `ALLOWED_USERS`.
+4. Start the bot:
+
+   ```bash
+   python bot.py
+   ```
+
+Do not commit `.env` or share your bot token.

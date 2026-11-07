@@ -3,3 +3,4 @@ venv/
 __pycache__/
 temp_downloads/
 *.pyc
+PROJECT_STATE.md
